@@ -4,6 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:face_recognition_flutter/face_recognition_flutter.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.white,
+    statusBarIconBrightness: Brightness.dark,
+  ));
   runApp(const MyApp());
 }
 
@@ -53,7 +58,6 @@ class _MyHomePageState extends State<MyHomePage> {
     bool isZh = Localizations.localeOf(context).languageCode == 'zh';
     Map<String, Map<String, String>> localizedValues = {
       'title': {'en': 'Face Recognition SDK Demo', 'zh': 'FaceAISDK 演示'},
-      'actions': {'en': 'SDK Operations', 'zh': 'SDK 功能'},
       'result': {'en': 'Latest Result', 'zh': '最近一次结果'},
       'waiting': {'en': 'Waiting for operation...', 'zh': '等待操作...'},
       'btn_add_camera': {'en': 'Camera Enrollment', 'zh': 'SDK相机录入人脸信息'},
@@ -188,17 +192,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F8F6),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF18352C),
-        elevation: 0,
-        title: Text(t('title'),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-      ),
       body: SafeArea(
-        top: false,
         bottom: false,
         child: Column(
           children: [
@@ -208,7 +202,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
-                    child: Text(t('actions'),
+                    child: Text(t('title'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

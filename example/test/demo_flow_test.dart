@@ -66,8 +66,14 @@ void main() {
 
     await tester.pumpWidget(const MyApp());
     expect(find.text('Face recognition in Flutter'), findsNothing);
-    expect(tester.widget<Text>(find.text('Face Recognition SDK Demo')).maxLines,
-        1);
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.text('SDK Operations'), findsNothing);
+    final title = find.descendant(
+      of: find.byType(ListView),
+      matching: find.text('Face Recognition SDK Demo'),
+    );
+    expect(title, findsOneWidget);
+    expect(tester.widget<Text>(title).maxLines, 1);
     expect(tester.widget<Text>(find.text('Camera Enrollment')).maxLines, 1);
     await tapAction(tester, 'Restore Face Feature');
     expect(calls, isEmpty);

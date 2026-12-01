@@ -19,7 +19,7 @@ FaceAISDK Flutter 离线人脸识别与活体检测插件，支持 Android 和 i
 - 支持动作、动作 + 炫彩、炫彩和静默活体检测。
 - 支持本地人脸特征查询、插入、删除、存在性检查和图片导出。
 - 无需打开相机即可比较两个由 SDK 生成的人脸特征的相似度。
-- 提供原生相机 UI 和可嵌入 Flutter 布局的平台视图。
+- 提供原生相机界面。
 - 原生 UI 内置英文和简体中文资源。
 
 ## 平台支持
@@ -60,6 +60,17 @@ android {
 }
 ```
 
+在 `android/app/build.gradle.kts` 中添加插件自带的原生界面 AAR 和 AppCompat。AAR 包含 SDK 相机页面及资源：
+
+```kotlin
+dependencies {
+    implementation(files(rootProject.project(":face_recognition_flutter").file("libs/FaceSDKLib-release.aar")))
+    implementation("androidx.appcompat:appcompat:1.6.0")
+}
+```
+
+AAR 包含 Android 清单配置。如果清单合并时出现应用属性冲突，请参考[示例清单](example/android/app/src/main/AndroidManifest.xml)配置 `tools:replace`。
+
 ### iOS
 
 在 `ios/Podfile` 中设置最低部署版本：
@@ -78,7 +89,7 @@ target 'Runner' do
 
   pod 'FaceAISDK_Core',
       :git => 'https://github.com/FaceAISDK/FaceAISDK_Core.git',
-      :tag => '2026.09.22'
+      :tag => '2026.12.01'
 end
 ```
 
@@ -228,23 +239,6 @@ if (comparison.isSuccess) {
 字符集。校验仅检查格式。`isSuccess` 表示比较计算成功，是否属于同一人需结合
 原始相似度分数和业务阈值判断。
 
-## 嵌入原生视图
-
-需要将原生相机视图嵌入 Flutter 布局时，可以使用 `FaceRecognitionView`：
-
-```dart
-FaceRecognitionView(
-  creationParams: const <String, dynamic>{
-    'needShowConfirmDialog': true,
-  },
-  onViewCreated: (controller) async {
-    await controller.startScan();
-  },
-)
-```
-
-控制器提供 `startScan()` 和 `stopScan()` 方法。
-
 ## 返回结果
 
 `FaceRecognitionResult` 包含以下字段：
@@ -297,15 +291,6 @@ flutter run -d <device-id>
 
 ## 常见问题
 
-### `Target file "lib/main.dart" not found`
-
-请运行示例应用，而不是在插件包根目录直接运行：
-
-```bash
-cd example
-flutter run
-```
-
 ### CocoaPods 提示 `FaceAISDK_Core` 版本不兼容
 
 确认应用 `Podfile` 中显式声明的 `FaceAISDK_Core` 标签与 `ios/face_recognition_flutter.podspec` 要求的版本一致，然后执行：
@@ -318,15 +303,6 @@ pod update FaceAISDK_Core
 ### iOS 模拟器架构警告
 
 部分 MLKit 和 TensorFlow Lite 间接依赖可能不包含所有模拟器架构，请使用 iOS 真机进行最终验证。
-
-### Android Studio 找不到已连接设备
-
-先确认 `flutter devices` 能够识别设备。Android 设备必要时可重启 adb：
-
-```bash
-adb kill-server
-adb start-server
-```
 
 ## 隐私说明
 

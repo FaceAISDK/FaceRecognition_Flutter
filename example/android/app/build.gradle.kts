@@ -24,7 +24,6 @@ android {
         targetSdk = 34
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        multiDexEnabled = true
     }
 
     buildTypes {
@@ -35,18 +34,10 @@ android {
 }
 
 dependencies {
-    implementation(files("../../../android/libs/FaceSDKLib-release.aar"))
-    implementation("io.github.faceaisdk:Android:2026.09.29")
-    implementation("io.github.cymchad:BaseRecyclerViewAdapterHelper4:4.1.1")
-    implementation("com.tencent:mmkv:1.3.14")
-    implementation("com.airbnb.android:lottie:6.5.2")
-    implementation("com.github.bumptech.glide:glide:4.16.0")
-    implementation("androidx.core:core:1.10.1")
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    // The plugin compiles against this local AAR. The app packages it.
+    implementation(files(rootProject.project(":face_recognition_flutter").file("libs/FaceSDKLib-release.aar")))
+    // Lint resolves the AAR's activity base classes on the app compile classpath.
     implementation("androidx.appcompat:appcompat:1.6.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("pub.devrel:easypermissions:3.0.0")
-    implementation("androidx.multidex:multidex:2.0.1")
 }
 
 flutter {

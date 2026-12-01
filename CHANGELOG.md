@@ -1,3 +1,8 @@
+## 2.1.2
+- Updated FaceAISDK to `2026.11.30` on Android and `2026.12.01` on iOS.
+- Simplified native build dependencies and refreshed the example navigation and status bar.
+- Documented Android AAR integration and updated the iOS enrollment confirmation dialog.
+
 ## 2.1.1
 - Updated the Android FaceAISDK dependency to `2026.09.29` in the plugin and example.
 - Added missing native demo runtime dependencies for Android release builds.

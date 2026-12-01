@@ -19,7 +19,7 @@ FaceAISDK's offline face recognition and liveness detection plugin for Flutter. 
 - Motion, motion + color, color, and silent liveness detection.
 - Local face feature query, insertion, deletion, existence checks, and image export.
 - Compare two SDK-generated face features without opening the camera.
-- Built-in native camera UI and an embeddable Flutter platform view.
+- Built-in native camera UI.
 - Native UI resources in English and Simplified Chinese.
 
 ## Platform Support
@@ -60,6 +60,17 @@ android {
 }
 ```
 
+Add the bundled native UI AAR and AppCompat to `android/app/build.gradle.kts`. The AAR supplies the SDK camera activities and resources:
+
+```kotlin
+dependencies {
+    implementation(files(rootProject.project(":face_recognition_flutter").file("libs/FaceSDKLib-release.aar")))
+    implementation("androidx.appcompat:appcompat:1.6.0")
+}
+```
+
+The bundled AAR contributes Android manifest entries. If the manifest merger reports conflicting application attributes, configure `tools:replace` as shown in the [example manifest](example/android/app/src/main/AndroidManifest.xml).
+
 ### iOS
 
 Set the minimum deployment target in `ios/Podfile`:
@@ -78,7 +89,7 @@ target 'Runner' do
 
   pod 'FaceAISDK_Core',
       :git => 'https://github.com/FaceAISDK/FaceAISDK_Core.git',
-      :tag => '2026.09.22'
+      :tag => '2026.12.01'
 end
 ```
 
@@ -228,23 +239,6 @@ and URL-safe alphabets are supported. Validation checks the format only.
 `isSuccess` means the comparison completed; apply your own threshold to the
 raw similarity score to decide whether the faces match.
 
-## Embedded Native View
-
-Use `FaceRecognitionView` when the native camera view needs to be embedded in a Flutter layout:
-
-```dart
-FaceRecognitionView(
-  creationParams: const <String, dynamic>{
-    'needShowConfirmDialog': true,
-  },
-  onViewCreated: (controller) async {
-    await controller.startScan();
-  },
-)
-```
-
-The controller provides `startScan()` and `stopScan()`.
-
 ## Result Object
 
 `FaceRecognitionResult` contains:
@@ -297,15 +291,6 @@ To run a release build on a physical device, use `flutter run --release` from `e
 
 ## Troubleshooting
 
-### `Target file "lib/main.dart" not found`
-
-Run the example application instead of the plugin package root:
-
-```bash
-cd example
-flutter run
-```
-
 ### CocoaPods reports incompatible `FaceAISDK_Core` versions
 
 Make sure the explicit `FaceAISDK_Core` tag in the application `Podfile` matches the version required by `ios/face_recognition_flutter.podspec`, then run:
@@ -318,15 +303,6 @@ pod update FaceAISDK_Core
 ### iOS simulator architecture warnings
 
 Some transitive MLKit and TensorFlow Lite dependencies may not provide every simulator architecture. Use a physical iOS device for final verification.
-
-### Android Studio cannot find a connected device
-
-Confirm that `flutter devices` lists it. For Android, restart adb if necessary:
-
-```bash
-adb kill-server
-adb start-server
-```
 
 ## Privacy
 
