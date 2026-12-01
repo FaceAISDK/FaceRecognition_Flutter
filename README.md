@@ -29,7 +29,6 @@ FaceAISDK's offline face recognition and liveness detection plugin for Flutter. 
 | Android | API 21 | `compileSdk` 34 or later; Java 17 |
 | iOS | 15.5 | CocoaPods; Swift 5.9 |
 
-> Swift Package Manager is not currently supported. Use CocoaPods for iOS integration.
 
 ## Installation
 
@@ -89,7 +88,7 @@ target 'Runner' do
 
   pod 'FaceAISDK_Core',
       :git => 'https://github.com/FaceAISDK/FaceAISDK_Core.git',
-      :tag => '2026.12.01'
+      :tag => '2026.12.02'
 end
 ```
 

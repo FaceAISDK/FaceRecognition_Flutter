@@ -1,3 +1,6 @@
+## 2.1.3
+- Updated the iOS FaceAISDK Core dependency to `2026.12.02`.
+
 ## 2.1.2
 - Updated FaceAISDK to `2026.11.30` on Android and `2026.12.01` on iOS.
 - Simplified native build dependencies and refreshed the example navigation and status bar.

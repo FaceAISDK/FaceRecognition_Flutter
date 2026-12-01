@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'face_recognition_flutter'
-  s.version          = '2.1.2'
+  s.version          = '2.1.3'
   s.summary          = 'Offline face recognition and liveness detection for Flutter.'
   s.description      = <<-DESC
 Offline face recognition and liveness detection Flutter plugin for Android and iOS.
@@ -16,7 +16,7 @@ Offline face recognition and liveness detection Flutter plugin for Android and i
   s.resources = ['Resources/*.lproj']
 
   s.dependency 'Flutter'
-  s.dependency 'FaceAISDK_Core', '2026.12.01'
+  s.dependency 'FaceAISDK_Core', '2026.12.02'
   s.platform = :ios, '15.5'
 
   # Flutter.framework does not contain a i386 slice.

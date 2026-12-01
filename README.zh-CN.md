@@ -29,7 +29,7 @@ FaceAISDK Flutter 离线人脸识别与活体检测插件，支持 Android 和 i
 | Android | API 21 | `compileSdk` 34 或更高版本；Java 17 |
 | iOS | 15.5 | CocoaPods；Swift 5.9 |
 
-> 当前暂不支持 Swift Package Manager，iOS 请使用 CocoaPods 集成。
+
 
 ## 安装
 
@@ -89,7 +89,7 @@ target 'Runner' do
 
   pod 'FaceAISDK_Core',
       :git => 'https://github.com/FaceAISDK/FaceAISDK_Core.git',
-      :tag => '2026.12.01'
+      :tag => '2026.12.02'
 end
 ```
 
